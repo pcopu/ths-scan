@@ -1,0 +1,35 @@
+diff --git a/rmvci-core/src/isotp/mod.rs b/rmvci-core/src/isotp/mod.rs
+index 00952e3..2820dbc 100644
+--- a/rmvci-core/src/isotp/mod.rs
++++ b/rmvci-core/src/isotp/mod.rs
+@@ -357,7 +357,7 @@ impl IsoTp {
+                     if now >= deadline {
+                         continue; // next() reports the FcTimeout
+                     }
+-                    let budget = (deadline - now).min(Duration::from_millis(100));
++                    let budget = (deadline - now).min(Duration::from_millis(100)).max(Duration::from_millis(100)); // local patch: macOS FTDI latency
+                     if let Some(m) = self.poll_frame(budget)? {
+                         tx.on_frame(&m.data[4..], Instant::now())?;
+                     }
+@@ -384,7 +384,7 @@ impl IsoTp {
+             if now >= deadline {
+                 return Err(Error::Timeout(timeout));
+             }
+-            let budget = (deadline - now).min(Duration::from_millis(200));
++            let budget = (deadline - now).min(Duration::from_millis(200)).max(Duration::from_millis(100)); // local patch: macOS FTDI latency
+             if let Some(m) = self.poll_frame(budget)? {
+                 match rx.on_frame(&m.data[4..], Instant::now())? {
+                     RxEvent::SendFc(fc) => self.host_chan().send(cfg.tx_id, &fc)?,
+diff --git a/rmvci-core/src/session/raw.rs b/rmvci-core/src/session/raw.rs
+index c992b26..ea64f31 100644
+--- a/rmvci-core/src/session/raw.rs
++++ b/rmvci-core/src/session/raw.rs
+@@ -116,7 +116,7 @@ impl RawChannel {
+                     Error::Timeout(timeout)
+                 });
+             }
+-            if let Some(m) = self.poll(remaining.min(Duration::from_millis(500)))?
++            if let Some(m) = self.poll(remaining.max(Duration::from_millis(100)).min(Duration::from_millis(500)))?
+                 && !m.is_indication()
+             {
+                 return Ok(m);

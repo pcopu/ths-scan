@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "app": [
+    "python",
+    "-m",
+    "ths"
+  ],
+  "actions": [
+    "--help"
+  ]
+}

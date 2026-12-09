@@ -1,0 +1,1974 @@
+{
+ "pack": "toyota-camry-hybrid-2008",
+ "name": "2008 Toyota Camry Hybrid (AHV40, 2AZ-FXE, 17-block NiMH)",
+ "version": 1,
+ "include": [
+  "obd2-generic"
+ ],
+ "match": {
+  "vin_prefix": [
+   "4T1BB46K"
+  ],
+  "calid": [
+   "333B0000"
+  ]
+ },
+ "bus": {
+  "protocol": "iso15765",
+  "bitrate": 500000,
+  "id_bits": 11,
+  "rx_offset": 8
+ },
+ "ecus": [
+  {
+   "id": "7E0",
+   "name": "Engine (ECM)"
+  },
+  {
+   "id": "7E2",
+   "name": "Hybrid control (HV ECU)"
+  },
+  {
+   "id": "7B0",
+   "name": "ABS / VSC / brake"
+  },
+  {
+   "id": "7A1",
+   "name": "Power steering (EPS)"
+  },
+  {
+   "id": "7C0",
+   "name": "Combination meter"
+  },
+  {
+   "id": "7C4",
+   "name": "A/C amplifier"
+  },
+  {
+   "id": "750/40",
+   "name": "Main body ECU (via gateway)"
+  },
+  {
+   "id": "750/B5",
+   "name": "Body gateway sub-ECU B5"
+  },
+  {
+   "id": "750/2A",
+   "name": "Body sub-ECU 2A"
+  },
+  {
+   "id": "750/AD",
+   "name": "Body sub-ECU AD"
+  },
+  {
+   "id": "750/C8",
+   "name": "Body sub-ECU C8"
+  }
+ ],
+ "gateway": {
+  "id": "750",
+  "rx": "758"
+ },
+ "dtc": {
+  "req": "13",
+  "ecus": [
+   "7E2",
+   "7E0",
+   "7B0"
+  ]
+ },
+ "discover": {
+  "service": "21",
+  "from": "01",
+  "to": "FF",
+  "ecus": [
+   "7E2",
+   "7E0",
+   "7B0",
+   "7C0",
+   "7A1",
+   "7C4",
+   "750/40",
+   "750/B5",
+   "750/2A",
+   "750/AD",
+   "750/C8"
+  ]
+ },
+ "mirror": [
+  {
+   "ecus": [
+    "7E0",
+    "7E2"
+   ],
+   "from": "21",
+   "as": "01",
+   "max": "4E",
+   "suffix": " (via 21)",
+   "note": "Toyota 0x21 ids 01-4E = OBD PIDs (checked 7E0 21 0C == 01 0C)"
+  }
+ ],
+ "raw_dump": [
+  "21",
+  "22"
+ ],
+ "items": [
+  {
+   "ecu": "7E0",
+   "req": "0104",
+   "tier": "every"
+  },
+  {
+   "ecu": "7E0",
+   "req": "010C",
+   "tier": "every"
+  },
+  {
+   "ecu": "7E0",
+   "req": "010D",
+   "tier": "every"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21CE",
+   "tier": "every"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21C3",
+   "tier": "frequent"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21C4",
+   "tier": "frequent"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21C6",
+   "tier": "frequent"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21C7",
+   "tier": "frequent"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21C8",
+   "tier": "frequent"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21C9",
+   "tier": "frequent"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21CA",
+   "tier": "frequent"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21CB",
+   "tier": "frequent"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21CC",
+   "tier": "frequent"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21CF",
+   "tier": "frequent"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21D0",
+   "tier": "frequent"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21D1",
+   "tier": "frequent"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21D3",
+   "tier": "frequent"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21E0",
+   "tier": "frequent"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21E1",
+   "tier": "frequent"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21E2",
+   "tier": "frequent"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21E3",
+   "tier": "frequent"
+  },
+  {
+   "ecu": "7A1",
+   "req": "2103",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7A1",
+   "req": "2106",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7A1",
+   "req": "2107",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7A1",
+   "req": "2108",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7A1",
+   "req": "2109",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7A1",
+   "req": "210A",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7A1",
+   "req": "210B",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7A1",
+   "req": "210C",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7A1",
+   "req": "210E",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7A1",
+   "req": "2111",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7A1",
+   "req": "2112",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7A1",
+   "req": "2113",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7A1",
+   "req": "2114",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7A1",
+   "req": "2115",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7A1",
+   "req": "2116",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7A1",
+   "req": "2117",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7A1",
+   "req": "2118",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7A1",
+   "req": "2119",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7A1",
+   "req": "211A",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7A1",
+   "req": "211B",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7A1",
+   "req": "211C",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7A1",
+   "req": "2120",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "2103",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "2104",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "2105",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "2106",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "2107",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "2108",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "210A",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "210B",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "211C",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "211D",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "211F",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "2120",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "2121",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "2139",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "213D",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "213E",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "213F",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "2140",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "2141",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "2142",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "2143",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "2146",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "2147",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "2148",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "2158",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "2159",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "215A",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "215E",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "215F",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "2160",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "2180",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "21A0",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "21A1",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "21A2",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "21A3",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "21A4",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "21A7",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "21BE",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "21BF",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "21C0",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "21E0",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "21E1",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "21E2",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7B0",
+   "req": "21F1",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7C0",
+   "req": "2112",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7C0",
+   "req": "2113",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7C0",
+   "req": "2120",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7C0",
+   "req": "2121",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7C0",
+   "req": "2122",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7C0",
+   "req": "2123",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7C0",
+   "req": "2129",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7C0",
+   "req": "2140",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7C0",
+   "req": "2141",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7C0",
+   "req": "2160",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7C0",
+   "req": "2164",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7C0",
+   "req": "2168",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7C0",
+   "req": "2169",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7C0",
+   "req": "2180",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7C0",
+   "req": "2181",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7C0",
+   "req": "2182",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7C0",
+   "req": "2192",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7C0",
+   "req": "2193",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7C0",
+   "req": "21A0",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7C0",
+   "req": "21A1",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7C0",
+   "req": "21C0",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7C0",
+   "req": "21C1",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7C0",
+   "req": "21C2",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7C0",
+   "req": "21C3",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7C0",
+   "req": "21C4",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7C0",
+   "req": "21C6",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7C0",
+   "req": "21E0",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7C0",
+   "req": "21E1",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7C0",
+   "req": "21E2",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "0100",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "0101",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "0103",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "0105",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "0106",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "0107",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "010E",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "010F",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "0110",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "0111",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "0113",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "0115",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "011C",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "011F",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "0120",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "0121",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "0124",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "012E",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "0130",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "0131",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "0133",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "0134",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "013C",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "013E",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "0140",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "0141",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "0142",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "0143",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "0144",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "0145",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "0147",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "014C",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "014D",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "014E",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "0153",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "0154",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "0900",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "0904",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "0906",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "2101",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "2103",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "2104",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "2105",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "2106",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "2107",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "210C",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "210D",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "210E",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "210F",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "2110",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "2111",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "2113",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "2115",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "211C",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "211F",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "2120",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "2121",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "2124",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "212E",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "2130",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "2131",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "2133",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "2134",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "213C",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "213E",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "2140",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "2141",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "2142",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "2143",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "2144",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "2145",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "2147",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "214C",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "214D",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "214E",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "2153",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "2154",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "2160",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "2180",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21A0",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21A2",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21B2",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21B3",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21B6",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21B7",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21B8",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21B9",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21BA",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21C0",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21C1",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21C2",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21CD",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21D6",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21D7",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21E0",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21E1",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21E2",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21E3",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21E6",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21E7",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21EB",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21EE",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21F0",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21F1",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21F2",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21F3",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21F4",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21F5",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21F6",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21F7",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21F8",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21F9",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21FA",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21FB",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21FC",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E0",
+   "req": "21FD",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "0100",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "0101",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "0104",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "0105",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "010C",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "010D",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "010F",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "0111",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "011C",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "011F",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "0120",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "0121",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "0130",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "0131",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "0140",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "0141",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "0142",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "0146",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "0149",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "014A",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "014D",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "014E",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "0900",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "0902",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "0904",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "0906",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "2101",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "2104",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "2105",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "210C",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "210D",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "210F",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "2111",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "211C",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "211F",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "2120",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "2121",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "2130",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "2131",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "2140",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "2141",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "2142",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "2146",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "2149",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "214A",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "214D",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "214E",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "2160",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "2180",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21A0",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21B6",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21B7",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21B8",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21B9",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21BA",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21C0",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21C1",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21C2",
+   "tier": "rotation"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21FE",
+   "tier": "rotation"
+  }
+ ],
+ "signals": [
+  {
+   "ecu": "7E2",
+   "req": "21CE",
+   "name": "hv.soc_pct",
+   "unit": "%",
+   "start": 0,
+   "len": 1,
+   "scale": 0.5,
+   "confidence": "confirmed",
+   "note": "r=-0.97 vs integrated current; matches dash bars at 4 points (2026-12-08)"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21CE",
+   "name": "hv.ce_hdr0",
+   "unit": "",
+   "start": 0,
+   "len": 1,
+   "confidence": "raw"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21CE",
+   "name": "hv.ce_hdr12",
+   "unit": "raw",
+   "start": 1,
+   "len": 2,
+   "add": -32768,
+   "confidence": "raw"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21CE",
+   "name": "hv.current_A",
+   "unit": "A (+ discharge)",
+   "start": 1,
+   "len": 2,
+   "add": -32768,
+   "scale": 0.1,
+   "confidence": "confirmed",
+   "note": "EV reverse launch: 1110 A*s = 4.7% of 6.5 Ah vs SOC -6 points"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21CE",
+   "name": "hv.block{n:02d}",
+   "unit": "V",
+   "start": 3,
+   "len": 2,
+   "add": -32768,
+   "scale": 0.01,
+   "repeat": 17,
+   "stride": 2,
+   "confidence": "confirmed",
+   "note": "17 block voltages; matches Zurich ZR13s and 21D0"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21D0",
+   "name": "hv.ecu_min_block_V",
+   "unit": "V",
+   "start": 9,
+   "len": 2,
+   "add": -32768,
+   "scale": 0.01,
+   "confidence": "confirmed"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21D0",
+   "name": "hv.ecu_min_block_no",
+   "unit": "",
+   "start": 11,
+   "len": 1,
+   "add": 1,
+   "confidence": "confirmed"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21D0",
+   "name": "hv.ecu_max_block_V",
+   "unit": "V",
+   "start": 12,
+   "len": 2,
+   "add": -32768,
+   "scale": 0.01,
+   "confidence": "confirmed"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21D0",
+   "name": "hv.ecu_max_block_no",
+   "unit": "",
+   "start": 14,
+   "len": 1,
+   "add": 1,
+   "confidence": "confirmed"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21CF",
+   "name": "hv.cf_temp0",
+   "unit": "°C?",
+   "start": 0,
+   "len": 2,
+   "add": -32768,
+   "scale": 0.01,
+   "confidence": "possible",
+   "note": "battery intake air?"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21CF",
+   "name": "hv.batt_temp{n}",
+   "unit": "°C?",
+   "start": 10,
+   "len": 2,
+   "add": -32768,
+   "scale": 0.01,
+   "repeat": 4,
+   "stride": 2,
+   "confidence": "likely"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21C3",
+   "name": "hv.mg2_rpm",
+   "unit": "rpm",
+   "start": 0,
+   "len": 2,
+   "add": -16384,
+   "confidence": "likely",
+   "note": "~5570 at 82 km/h; below 0x4000 in reverse"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21C3",
+   "name": "hv.mg1_rpm",
+   "unit": "rpm",
+   "start": 4,
+   "len": 2,
+   "add": -16384,
+   "confidence": "likely",
+   "note": "~3330 at 900 rpm idle standing"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21C3",
+   "name": "hv.engine_demand",
+   "unit": "raw",
+   "start": 8,
+   "len": 2,
+   "confidence": "possible",
+   "note": "0 idle, 7400 full throttle"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21C3",
+   "name": "hv.engine_rpm",
+   "unit": "rpm",
+   "start": 10,
+   "len": 2,
+   "confidence": "likely"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21C3",
+   "name": "hv.engine_target_rpm",
+   "unit": "rpm",
+   "start": 12,
+   "len": 2,
+   "confidence": "likely"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21C3",
+   "name": "hv.c3_b14",
+   "unit": "raw",
+   "start": 14,
+   "len": 1,
+   "confidence": "correlation",
+   "note": "tracks SOC, other scale"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21C3",
+   "name": "hv.c3_temp{n}",
+   "unit": "°C?",
+   "start": 18,
+   "len": 1,
+   "add": -40,
+   "repeat": 5,
+   "stride": 1,
+   "confidence": "possible",
+   "note": "slow temps (motor/inverter?)"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21C3",
+   "name": "hv.shift_pos",
+   "unit": "code",
+   "start": 25,
+   "len": 1,
+   "confidence": "likely",
+   "note": "0x01 P, 0x08 driving"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21C4",
+   "name": "hv.pack_V_hv",
+   "unit": "V",
+   "start": 3,
+   "len": 1,
+   "scale": 2,
+   "confidence": "likely"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21C4",
+   "name": "hv.boost_V",
+   "unit": "V",
+   "start": 4,
+   "len": 1,
+   "scale": 3,
+   "confidence": "possible",
+   "note": "up to ~650 V under load"
+  },
+  {
+   "ecu": "7E2",
+   "req": "21D3",
+   "name": "hv.speed_kmh",
+   "unit": "km/h",
+   "start": 0,
+   "len": 1,
+   "confidence": "confirmed"
+  }
+ ],
+ "derived": [
+  {
+   "name": "hv.pack_sum",
+   "fn": "sum",
+   "of": "hv.block??",
+   "unit": "V"
+  },
+  {
+   "name": "hv.spread",
+   "fn": "spread",
+   "of": "hv.block??",
+   "unit": "V"
+  },
+  {
+   "name": "hv.lowest_block",
+   "fn": "argmin1",
+   "of": "hv.block??",
+   "unit": ""
+  },
+  {
+   "name": "hv.block{n:02d}_minus_median",
+   "fn": "minus_median",
+   "of": "hv.block??",
+   "unit": "V"
+  },
+  {
+   "name": "hv.power_kW",
+   "fn": "product",
+   "of": [
+    "hv.pack_sum",
+    "hv.current_A"
+   ],
+   "scale": 0.001,
+   "unit": "kW (+ discharge)"
+  }
+ ],
+ "dtc_text": {
+  "P0A80": "Replace hybrid battery pack (block voltage imbalance)",
+  "P0A7F": "Hybrid battery pack deterioration",
+  "P0516": "Aux battery temperature sensor circuit low",
+  "P0517": "Aux battery temperature sensor circuit high",
+  "C1259": "HV system regenerative malfunction (ABS/VSC reacting to hybrid fault)",
+  "C1310": "Malfunction in HV system (ABS/VSC reacting to hybrid fault)",
+  "B1421": "A/C solar sensor circuit (passenger) — often sets in darkness",
+  "B1424": "A/C solar sensor circuit (driver) — often sets in darkness",
+  "B2281": "Main body ECU code — meaning not yet looked up",
+  "P3011": "HV battery block 1 becomes weak",
+  "P3012": "HV battery block 2 becomes weak",
+  "P3013": "HV battery block 3 becomes weak",
+  "P3014": "HV battery block 4 becomes weak",
+  "P3015": "HV battery block 5 becomes weak",
+  "P3016": "HV battery block 6 becomes weak",
+  "P3017": "HV battery block 7 becomes weak",
+  "P3018": "HV battery block 8 becomes weak",
+  "P3019": "HV battery block 9 becomes weak",
+  "P3020": "HV battery block 10 becomes weak",
+  "P3021": "HV battery block 11 becomes weak",
+  "P3022": "HV battery block 12 becomes weak",
+  "P3023": "HV battery block 13 becomes weak",
+  "P3024": "HV battery block 14 becomes weak",
+  "P3025": "HV battery block 15 becomes weak",
+  "P3026": "HV battery block 16 becomes weak",
+  "P3027": "HV battery block 17 becomes weak"
+ },
+ "references": [
+  {
+   "name": "pack_V",
+   "ecu": "7E2",
+   "signal": "hv.pack_sum"
+  },
+  {
+   "name": "current_A",
+   "ecu": "7E2",
+   "signal": "hv.current_A"
+  },
+  {
+   "name": "soc",
+   "ecu": "7E2",
+   "signal": "hv.soc_pct"
+  },
+  {
+   "name": "batt_temp1",
+   "ecu": "7E2",
+   "signal": "hv.batt_temp1"
+  },
+  {
+   "name": "spread",
+   "ecu": "7E2",
+   "signal": "hv.spread"
+  },
+  {
+   "name": "mg2_rpm",
+   "ecu": "7E2",
+   "signal": "hv.mg2_rpm"
+  }
+ ],
+ "charts": [
+  {
+   "title": "HV pack: sum of blocks (V) and current (A, + = discharge)",
+   "left": [
+    {
+     "signal": "hv.pack_sum",
+     "ecu": "7E2"
+    }
+   ],
+   "right": [
+    {
+     "signal": "hv.current_A",
+     "ecu": "7E2"
+    }
+   ]
+  },
+  {
+   "title": "State of charge (%) and battery temperatures (°C?)",
+   "left": [
+    {
+     "signal": "hv.soc_pct",
+     "ecu": "7E2"
+    }
+   ],
+   "right": [
+    {
+     "signal": "hv.batt_temp%",
+     "ecu": "7E2"
+    }
+   ]
+  },
+  {
+   "title": "HV block voltages (V)",
+   "left": [
+    {
+     "signal": "hv.block__",
+     "ecu": "7E2"
+    }
+   ]
+  },
+  {
+   "title": "Each block minus median of the others (V)",
+   "dim": true,
+   "left": [
+    {
+     "signal": "hv.block%_minus_median",
+     "ecu": "7E2"
+    }
+   ]
+  },
+  {
+   "title": "Motor-generator and engine speeds (rpm)",
+   "left": [
+    {
+     "signal": "hv.mg1_rpm",
+     "ecu": "7E2"
+    },
+    {
+     "signal": "hv.mg2_rpm",
+     "ecu": "7E2"
+    },
+    {
+     "signal": "hv.engine_rpm",
+     "ecu": "7E2"
+    }
+   ]
+  }
+ ]
+}

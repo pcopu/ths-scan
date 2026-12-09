@@ -1,0 +1,10 @@
+[package]
+name = "ths-scan"
+version = "0.2.0"
+edition = "2024"
+description = "Read-only Toyota Hybrid System diagnostics and data logging over a Mini-VCI cable, driven by vehicle data packs"
+
+[dependencies]
+# rmvci (https://github.com/FletcherD/rmvci) cloned next to this crate, with rust/patches/rmvci-macos-min-poll.patch
+rmvci-core = { path = "../rmvci/rmvci-core" }
+serde_json = { version = "1", features = ["preserve_order"] }

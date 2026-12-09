@@ -1,0 +1,10 @@
+# Vehicle data and journals stay local (VINs, hosts, locations, owner notes)
+garage/
+ths.local.json
+.env
+*.db
+# Build output
+target/
+rust/rmvci/
+__pycache__/
+*.pyc

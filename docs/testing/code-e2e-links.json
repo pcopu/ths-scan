@@ -1,0 +1,1148 @@
+{
+  "version": 1,
+  "links": [
+    {
+      "id": "00fd6d0abfc3b9aa",
+      "source": {
+        "path": "ths/ingest.py",
+        "start": 39,
+        "end": 42,
+        "sha256": "25bd1a014614bd1c5f8b4b824491f260d5e2cd9f7d0b0feea828bf69a7879bf6"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 92,
+        "end": 110,
+        "sha256": "b18f77f25c20107ea17e2f76fd2e2bd44f968dbd7d9f0719b68a8c1cac749f9c"
+      },
+      "why": "Decodes HV blocks, SOC, current, OBD, DTC texts; journal line once; re-ingest replaces rows."
+    },
+    {
+      "id": "0cde2a2829b031f6",
+      "source": {
+        "path": "ths/cli.py",
+        "start": 66,
+        "end": 68,
+        "sha256": "5ec5b0438d57a0dc0c9125b6df6046ff32856f9788e0eb241aa4454362b37bdb"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest",
+        "ths decode",
+        "ths report",
+        "ths export drive-<stamp>.log"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 134,
+        "end": 144,
+        "sha256": "864e9e4baaa8a86bfcf06b48d0fc9a29daef79f2707f8e4fc63aa6a63c90b150"
+      },
+      "why": "decode/report/export commands."
+    },
+    {
+      "id": "1c5d092d8a15618e",
+      "source": {
+        "path": "ths/ingest.py",
+        "start": 89,
+        "end": 108,
+        "sha256": "588fa0f338c73b743184a4f87ce91c27fd0cf8d06b97d3e32a842b55537369b3"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 92,
+        "end": 110,
+        "sha256": "b18f77f25c20107ea17e2f76fd2e2bd44f968dbd7d9f0719b68a8c1cac749f9c"
+      },
+      "why": "Decodes HV blocks, SOC, current, OBD, DTC texts; journal line once; re-ingest replaces rows."
+    },
+    {
+      "id": "1d952b7560f1db9d",
+      "source": {
+        "path": "ths/journal.py",
+        "start": 31,
+        "end": 38,
+        "sha256": "55f7a510e2feb0a98fc6601786e5e84bdde27b936302397b3b8844998a5d36f2"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 80,
+        "end": 89,
+        "sha256": "7668f941bd7bcdeac733f3ba57eb8a4a856d19e2faa239102dbb8682dc2bf663"
+      },
+      "why": "A new VIN gets its single journal file with the matching pack."
+    },
+    {
+      "id": "2275b54f2baa7829",
+      "source": {
+        "path": "ths/cli.py",
+        "start": 26,
+        "end": 38,
+        "sha256": "00196982acce5d176a0a3fcfd7a561b6fc04bc7c76eb3667f507a1240f73bb0a"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths import scan-obd-<stamp>.log",
+        "ths journal add --vin <VIN> block 7 replaced",
+        "ths journal --vin <VIN> --tail 1"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 113,
+        "end": 121,
+        "sha256": "1ed3676fe259920c963e0dddd9da57507ebe1915eb033c20888d78940ac9a2db"
+      },
+      "why": "Owner note lands in that VIN only; ambiguous vehicle refused."
+    },
+    {
+      "id": "2356dc298a335b09",
+      "source": {
+        "path": "ths/cli.py",
+        "start": 105,
+        "end": 107,
+        "sha256": "ae4081213f05d037aa89af17cc5f069b28010b74bbf59f02eb90266834e9fe0c"
+      },
+      "actions": [
+        "ths test"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 74,
+        "end": 77,
+        "sha256": "62df8fabf3011780539a863e163d1899146870decc6fbe4b0cceb38372d7ddf3"
+      },
+      "why": "Journey runner entry."
+    },
+    {
+      "id": "25449474e8d36302",
+      "source": {
+        "path": "ths/workspace.py",
+        "start": 37,
+        "end": 50,
+        "sha256": "5a5afb10303934f158efc2f6ba3b8d8ec0b49b41842d935442bda64c60e91f0b"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 92,
+        "end": 110,
+        "sha256": "b18f77f25c20107ea17e2f76fd2e2bd44f968dbd7d9f0719b68a8c1cac749f9c"
+      },
+      "why": "Only vehicle in the garage is chosen without --vin."
+    },
+    {
+      "id": "25fa20ef1308b7b9",
+      "source": {
+        "path": "ths/workspace.py",
+        "start": 53,
+        "end": 54,
+        "sha256": "2aec37df15a3fb0ea3c39646f8e96ca72f10c6fca17f665be674998ea7a9b25d"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 80,
+        "end": 89,
+        "sha256": "7668f941bd7bcdeac733f3ba57eb8a4a856d19e2faa239102dbb8682dc2bf663"
+      },
+      "why": "VIN read from the log decides the vehicle folder."
+    },
+    {
+      "id": "26fdbdcd32e228b1",
+      "source": {
+        "path": "ths/packs.py",
+        "start": 35,
+        "end": 57,
+        "sha256": "aba9d3a193f484f32dd3a506c834116eef0bc80ae26efd5f4e32fac2cb15b142"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 92,
+        "end": 110,
+        "sha256": "b18f77f25c20107ea17e2f76fd2e2bd44f968dbd7d9f0719b68a8c1cac749f9c"
+      },
+      "why": "Pack rules and derived signals produce the asserted values."
+    },
+    {
+      "id": "2acd43c114f27133",
+      "source": {
+        "path": "ths/cli.py",
+        "start": 51,
+        "end": 53,
+        "sha256": "6d3fd1614dfaefd77dcef3f46309df7bf9cb2282df5fa5a12086936a8e6d4afa"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 92,
+        "end": 110,
+        "sha256": "b18f77f25c20107ea17e2f76fd2e2bd44f968dbd7d9f0719b68a8c1cac749f9c"
+      },
+      "why": "ingest command and argument handling."
+    },
+    {
+      "id": "311f7d4474cfa6e3",
+      "source": {
+        "path": "ths/packs.py",
+        "start": 74,
+        "end": 149,
+        "sha256": "1aab8e21d5b01b97d192321a72862ff8c929ef0412be76915e392eb4ccc5074d"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 92,
+        "end": 110,
+        "sha256": "b18f77f25c20107ea17e2f76fd2e2bd44f968dbd7d9f0719b68a8c1cac749f9c"
+      },
+      "why": "Pack rules and derived signals produce the asserted values."
+    },
+    {
+      "id": "318bdefa5f08c43e",
+      "source": {
+        "path": "ths/garage_io.py",
+        "start": 19,
+        "end": 37,
+        "sha256": "61a30b1eae3a94cdeddc9865e2a5906e39c8071888a91094aa0b6bbbeafbdbb8"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 80,
+        "end": 89,
+        "sha256": "7668f941bd7bcdeac733f3ba57eb8a4a856d19e2faa239102dbb8682dc2bf663"
+      },
+      "why": "Files a log under garage/<VIN>/raw/<date>/ by its VIN line and creates the journal."
+    },
+    {
+      "id": "3701bfdb79c27b39",
+      "source": {
+        "path": "ths/packs.py",
+        "start": 60,
+        "end": 71,
+        "sha256": "32a97dc625ada72f7fbdfa3aa4b2ff45f47e50d0b7dff96f4294f5ac159c27ba"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 92,
+        "end": 110,
+        "sha256": "b18f77f25c20107ea17e2f76fd2e2bd44f968dbd7d9f0719b68a8c1cac749f9c"
+      },
+      "why": "Pack rules and derived signals produce the asserted values."
+    },
+    {
+      "id": "3ac923c3075481aa",
+      "source": {
+        "path": "ths/workspace.py",
+        "start": 70,
+        "end": 79,
+        "sha256": "47b640a15836fbe02de9dde17f2ac4d029e263680139a55ff77b008ee311491d"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 80,
+        "end": 89,
+        "sha256": "7668f941bd7bcdeac733f3ba57eb8a4a856d19e2faa239102dbb8682dc2bf663"
+      },
+      "why": "VIN read from the log decides the vehicle folder."
+    },
+    {
+      "id": "45f6943c311885c5",
+      "source": {
+        "path": "ths/graph.py",
+        "start": 33,
+        "end": 64,
+        "sha256": "febbe21794d03d68630460e0c6a839ba7b1b51ccd5ab12c99f7a2b10612f4635"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest",
+        "ths graph --highlight hv.block07"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 161,
+        "end": 170,
+        "sha256": "7e76574cb54ebb9d60c38c241d55f40cd2c23018b1db815f33afccc51f41fc52"
+      },
+      "why": "HTML chart with the pack panels."
+    },
+    {
+      "id": "47dd65143f992250",
+      "source": {
+        "path": "ths/workspace.py",
+        "start": 61,
+        "end": 62,
+        "sha256": "f914c51555fc3de6ce03715cbb736c0c4f7aff2498f8e5747cfe0f296c2cb6ca"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 80,
+        "end": 89,
+        "sha256": "7668f941bd7bcdeac733f3ba57eb8a4a856d19e2faa239102dbb8682dc2bf663"
+      },
+      "why": "VIN read from the log decides the vehicle folder."
+    },
+    {
+      "id": "4bfdb78a818f7803",
+      "source": {
+        "path": "ths/packs.py",
+        "start": 22,
+        "end": 23,
+        "sha256": "7e7257ed0ea81544897f712180e770feb33e37501ae079cc6ad195c71a3d4ab4"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 80,
+        "end": 89,
+        "sha256": "7668f941bd7bcdeac733f3ba57eb8a4a856d19e2faa239102dbb8682dc2bf663"
+      },
+      "why": "Pack chosen from the VIN prefix."
+    },
+    {
+      "id": "503dccb8c270bd91",
+      "source": {
+        "path": "ths/analyze.py",
+        "start": 19,
+        "end": 20,
+        "sha256": "333891d72ff61a832840b2453baf3eb0d07ec2afb2b2962a9621fbca28b6dd30"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest",
+        "ths report"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 134,
+        "end": 144,
+        "sha256": "864e9e4baaa8a86bfcf06b48d0fc9a29daef79f2707f8e4fc63aa6a63c90b150"
+      },
+      "why": "Summary shows argmin counts and reference stats."
+    },
+    {
+      "id": "50e1cb9e827ff4cb",
+      "source": {
+        "path": "ths/ingest.py",
+        "start": 45,
+        "end": 86,
+        "sha256": "4e98fbe18323e795c169279e1acb9e7fad7731abe0f86e359d883815148f6ded"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 92,
+        "end": 110,
+        "sha256": "b18f77f25c20107ea17e2f76fd2e2bd44f968dbd7d9f0719b68a8c1cac749f9c"
+      },
+      "why": "Decodes HV blocks, SOC, current, OBD, DTC texts; journal line once; re-ingest replaces rows."
+    },
+    {
+      "id": "56f0dafded39b464",
+      "source": {
+        "path": "ths/cli.py",
+        "start": 41,
+        "end": 43,
+        "sha256": "f1a3a083511b5233be182400e5b219a020e5651f2360556dd2f5bf2e7c98bbb1"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 80,
+        "end": 89,
+        "sha256": "7668f941bd7bcdeac733f3ba57eb8a4a856d19e2faa239102dbb8682dc2bf663"
+      },
+      "why": "import command."
+    },
+    {
+      "id": "61ac23da2aba066c",
+      "source": {
+        "path": "ths/cli.py",
+        "start": 71,
+        "end": 74,
+        "sha256": "c0840048a162ba7f751c8016c6ac4366b4fc7a32690c4394c64a5725b2d40974"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest",
+        "ths decode",
+        "ths report",
+        "ths export drive-<stamp>.log"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 134,
+        "end": 144,
+        "sha256": "864e9e4baaa8a86bfcf06b48d0fc9a29daef79f2707f8e4fc63aa6a63c90b150"
+      },
+      "why": "decode/report/export commands."
+    },
+    {
+      "id": "64ef30994838dffa",
+      "source": {
+        "path": "ths/logfmt.py",
+        "start": 20,
+        "end": 21,
+        "sha256": "6b0ba101e40f4ed0c6ed4ecfb70ef06af9af0bdd7b8ebe23aefc8af7c6c4ee73"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 92,
+        "end": 110,
+        "sha256": "b18f77f25c20107ea17e2f76fd2e2bd44f968dbd7d9f0719b68a8c1cac749f9c"
+      },
+      "why": "Log line parsing and DTC decoding."
+    },
+    {
+      "id": "6f6ed393a124bf76",
+      "source": {
+        "path": "ths/analyze.py",
+        "start": 88,
+        "end": 136,
+        "sha256": "2e662aac21bea1157b6fb4938b8f5e64725007c2d938715dd9c4c09a29bf2b6b"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest",
+        "ths correlate"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 147,
+        "end": 158,
+        "sha256": "ae2ac1125772c6fbb48784a226afa1d72a8ea447da7fc8d9c932a509ee791b70"
+      },
+      "why": "Signal map written."
+    },
+    {
+      "id": "75038383c9299381",
+      "source": {
+        "path": "ths/workspace.py",
+        "start": 32,
+        "end": 34,
+        "sha256": "4d7d295fcbcdd10e448838b90db807c207de6ee3b15249e05211867f7d4ed32f"
+      },
+      "actions": [
+        "ths vehicles"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 74,
+        "end": 77,
+        "sha256": "62df8fabf3011780539a863e163d1899146870decc6fbe4b0cceb38372d7ddf3"
+      },
+      "why": "Lists the garage; empty on a new install."
+    },
+    {
+      "id": "76ac7941308da9fa",
+      "source": {
+        "path": "ths/decode.py",
+        "start": 47,
+        "end": 65,
+        "sha256": "66ec1b1192c504d5a0e925de4da7e93600a99436170855b81d32582ad7607377"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest",
+        "ths decode"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 134,
+        "end": 144,
+        "sha256": "864e9e4baaa8a86bfcf06b48d0fc9a29daef79f2707f8e4fc63aa6a63c90b150"
+      },
+      "why": "Per-log CSV with DTC text, signals and negative responses."
+    },
+    {
+      "id": "7ac52208d7a21edb",
+      "source": {
+        "path": "ths/cli.py",
+        "start": 110,
+        "end": 161,
+        "sha256": "9dd4201ffa91a667a42ede73154d2e95aedca57eb755b6805a05efacb9aaac67"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 92,
+        "end": 110,
+        "sha256": "b18f77f25c20107ea17e2f76fd2e2bd44f968dbd7d9f0719b68a8c1cac749f9c"
+      },
+      "why": "ingest command and argument handling."
+    },
+    {
+      "id": "7ef913c060e50631",
+      "source": {
+        "path": "ths/logfmt.py",
+        "start": 34,
+        "end": 35,
+        "sha256": "52fb0bb0cf60aaf62bdae4fe9ce3bdb1c5a02f72dd09ec68af3e198c39de72b7"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 92,
+        "end": 110,
+        "sha256": "b18f77f25c20107ea17e2f76fd2e2bd44f968dbd7d9f0719b68a8c1cac749f9c"
+      },
+      "why": "Log line parsing and DTC decoding."
+    },
+    {
+      "id": "80e3bd50a010359b",
+      "source": {
+        "path": "ths/workspace.py",
+        "start": 65,
+        "end": 67,
+        "sha256": "5ec31fd24983138776d24cdbe54ce879ae6cbc14f9943fc1b8f7ce48744fbf71"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 92,
+        "end": 110,
+        "sha256": "b18f77f25c20107ea17e2f76fd2e2bd44f968dbd7d9f0719b68a8c1cac749f9c"
+      },
+      "why": "Only vehicle in the garage is chosen without --vin."
+    },
+    {
+      "id": "81228c6c4232cc99",
+      "source": {
+        "path": "ths/cli.py",
+        "start": 56,
+        "end": 58,
+        "sha256": "be3667b2b5f3f37a4ab2a0c3a15d80c6dea9e2d6ff99d912de7bbc0ce7b80559"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest",
+        "ths decode",
+        "ths report",
+        "ths export drive-<stamp>.log"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 134,
+        "end": 144,
+        "sha256": "864e9e4baaa8a86bfcf06b48d0fc9a29daef79f2707f8e4fc63aa6a63c90b150"
+      },
+      "why": "decode/report/export commands."
+    },
+    {
+      "id": "8f4ba206938f412f",
+      "source": {
+        "path": "ths/workspace.py",
+        "start": 27,
+        "end": 29,
+        "sha256": "94f100b71d4d457ea92bd971d3b67fed4ce16455f393e45c8fe8afe1b019fa80"
+      },
+      "actions": [
+        "ths vehicles"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 74,
+        "end": 77,
+        "sha256": "62df8fabf3011780539a863e163d1899146870decc6fbe4b0cceb38372d7ddf3"
+      },
+      "why": "Lists the garage; empty on a new install."
+    },
+    {
+      "id": "9087ec465b81e9e4",
+      "source": {
+        "path": "ths/cli.py",
+        "start": 77,
+        "end": 79,
+        "sha256": "66c50caa27ffba095ff66f7230e4e02e61ee16ee2d1aab68263ffc4c2b523ff7"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest",
+        "ths correlate",
+        "ths voice note.json drive-<stamp>.log HH:MM:SS"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 147,
+        "end": 158,
+        "sha256": "ae2ac1125772c6fbb48784a226afa1d72a8ea447da7fc8d9c932a509ee791b70"
+      },
+      "why": "correlate/voice commands."
+    },
+    {
+      "id": "938fe7b271f94d64",
+      "source": {
+        "path": "ths/decode.py",
+        "start": 68,
+        "end": 77,
+        "sha256": "4d5397b5766dd2353b7e1c3e00ede36ff3f191986d81568f1775b0d3f55212a5"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest",
+        "ths decode"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 134,
+        "end": 144,
+        "sha256": "864e9e4baaa8a86bfcf06b48d0fc9a29daef79f2707f8e4fc63aa6a63c90b150"
+      },
+      "why": "Per-log CSV with DTC text, signals and negative responses."
+    },
+    {
+      "id": "93c7f5784b89a472",
+      "source": {
+        "path": "ths/analyze.py",
+        "start": 79,
+        "end": 85,
+        "sha256": "b1b08a9a5cb5dbe90dfc3cfdd7ebb209d1b7dedacc38dc40fdd29bb962c5d96d"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest",
+        "ths correlate"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 147,
+        "end": 158,
+        "sha256": "ae2ac1125772c6fbb48784a226afa1d72a8ea447da7fc8d9c932a509ee791b70"
+      },
+      "why": "Signal map written."
+    },
+    {
+      "id": "adcddbead410d475",
+      "source": {
+        "path": "ths/graph.py",
+        "start": 16,
+        "end": 22,
+        "sha256": "dca3e401baa684efcaeac069873457b7a3f24c3deaa2572b7e517b77a86a38b8"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest",
+        "ths graph --highlight hv.block07"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 161,
+        "end": 170,
+        "sha256": "7e76574cb54ebb9d60c38c241d55f40cd2c23018b1db815f33afccc51f41fc52"
+      },
+      "why": "HTML chart with the pack panels."
+    },
+    {
+      "id": "ade2008730e16f0b",
+      "source": {
+        "path": "ths/decode.py",
+        "start": 19,
+        "end": 20,
+        "sha256": "7e4c9d9b236882f8c556ca3bcbb6ee6bb98bb4e11790c073ad1315bb3e1ea35d"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest",
+        "ths decode"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 134,
+        "end": 144,
+        "sha256": "864e9e4baaa8a86bfcf06b48d0fc9a29daef79f2707f8e4fc63aa6a63c90b150"
+      },
+      "why": "Per-log CSV with DTC text, signals and negative responses."
+    },
+    {
+      "id": "b037069bda629c22",
+      "source": {
+        "path": "ths/ingest.py",
+        "start": 89,
+        "end": 108,
+        "sha256": "588fa0f338c73b743184a4f87ce91c27fd0cf8d06b97d3e32a842b55537369b3"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log (unknown VIN)",
+        "ths ingest --vin <VIN> --pack obd2-generic"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 124,
+        "end": 131,
+        "sha256": "5abd0d2714b056f8a83c9562c1ec83da3f9c2c0869a72b7d120a84261851c201"
+      },
+      "why": "Unknown car decoded with the generic pack."
+    },
+    {
+      "id": "b2f60989541d4476",
+      "source": {
+        "path": "ths/analyze.py",
+        "start": 23,
+        "end": 27,
+        "sha256": "682a54f080a880907f684b94ff31662b9712e11ebe2587d88d2949d4e67c769b"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest",
+        "ths report"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 134,
+        "end": 144,
+        "sha256": "864e9e4baaa8a86bfcf06b48d0fc9a29daef79f2707f8e4fc63aa6a63c90b150"
+      },
+      "why": "Summary shows argmin counts and reference stats."
+    },
+    {
+      "id": "bde7038285ea286d",
+      "source": {
+        "path": "ths/logfmt.py",
+        "start": 29,
+        "end": 31,
+        "sha256": "e54e16084aa034e3da4a065ad2c583163933ae93fd39b0ef09c844769a6374bf"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 92,
+        "end": 110,
+        "sha256": "b18f77f25c20107ea17e2f76fd2e2bd44f968dbd7d9f0719b68a8c1cac749f9c"
+      },
+      "why": "Log line parsing and DTC decoding."
+    },
+    {
+      "id": "bfa1d28a3324c5d6",
+      "source": {
+        "path": "ths/garage_io.py",
+        "start": 19,
+        "end": 37,
+        "sha256": "61a30b1eae3a94cdeddc9865e2a5906e39c8071888a91094aa0b6bbbeafbdbb8"
+      },
+      "actions": [
+        "ths import scan-<stamp>.log (no VIN line)",
+        "ths import scan-<stamp>.log --vin <VIN>"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 180,
+        "end": 187,
+        "sha256": "6275168e8924b6ae101b1a0ea0f668d5b61d177b4358abe53af45a9ec36ac3bc"
+      },
+      "why": "Log without VIN refused unless --vin."
+    },
+    {
+      "id": "cc31d0568e695063",
+      "source": {
+        "path": "ths/cli.py",
+        "start": 164,
+        "end": 174,
+        "sha256": "781a6e8b1a2cc7b62c1f82e05e81a467c5be728ffb30abc92ad5deb1a507c8f3"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 92,
+        "end": 110,
+        "sha256": "b18f77f25c20107ea17e2f76fd2e2bd44f968dbd7d9f0719b68a8c1cac749f9c"
+      },
+      "why": "ingest command and argument handling."
+    },
+    {
+      "id": "d7e5879599b12a5c",
+      "source": {
+        "path": "ths/analyze.py",
+        "start": 53,
+        "end": 76,
+        "sha256": "3248dfb965ecf40427fa2d3d26aad03d98ee8b4b03c6b2ad3864250ede0897cf"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest",
+        "ths export drive-<stamp>.log --signals 7E2:hv.soc_pct,hv.block07"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 134,
+        "end": 144,
+        "sha256": "864e9e4baaa8a86bfcf06b48d0fc9a29daef79f2707f8e4fc63aa6a63c90b150"
+      },
+      "why": "Wide CSV columns and row count."
+    },
+    {
+      "id": "d93aafa9d24064ab",
+      "source": {
+        "path": "ths/cli.py",
+        "start": 10,
+        "end": 12,
+        "sha256": "4280ff43e901b061c7bb13e4f94818fb1569bf54132a3b1b3ee5c96a7aadca4f"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 92,
+        "end": 110,
+        "sha256": "b18f77f25c20107ea17e2f76fd2e2bd44f968dbd7d9f0719b68a8c1cac749f9c"
+      },
+      "why": "ingest command and argument handling."
+    },
+    {
+      "id": "db3a0d97864fb98d",
+      "source": {
+        "path": "ths/graph.py",
+        "start": 25,
+        "end": 30,
+        "sha256": "9be3b6f4da6f26ef4a79e5c5006301809395fc77c194ac8c85bd7469267ccc39"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest",
+        "ths graph --highlight hv.block07"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 161,
+        "end": 170,
+        "sha256": "7e76574cb54ebb9d60c38c241d55f40cd2c23018b1db815f33afccc51f41fc52"
+      },
+      "why": "HTML chart with the pack panels."
+    },
+    {
+      "id": "dd2fac032d655946",
+      "source": {
+        "path": "ths/decode.py",
+        "start": 23,
+        "end": 44,
+        "sha256": "a04308bee714aedcf8defa3e3b5de42310347f81337ac2e211df10d4dd8dbcfc"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest",
+        "ths decode"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 134,
+        "end": 144,
+        "sha256": "864e9e4baaa8a86bfcf06b48d0fc9a29daef79f2707f8e4fc63aa6a63c90b150"
+      },
+      "why": "Per-log CSV with DTC text, signals and negative responses."
+    },
+    {
+      "id": "dd35f49dff137850",
+      "source": {
+        "path": "ths/cli.py",
+        "start": 61,
+        "end": 63,
+        "sha256": "b9b71013c21ae3412e5aa8b20504310559ef3ae5db2daa919cd59f38cb9b17c6"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest",
+        "ths graph --highlight hv.block07"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 161,
+        "end": 170,
+        "sha256": "7e76574cb54ebb9d60c38c241d55f40cd2c23018b1db815f33afccc51f41fc52"
+      },
+      "why": "graph command."
+    },
+    {
+      "id": "ddddddacdc37987d",
+      "source": {
+        "path": "ths/ingest.py",
+        "start": 31,
+        "end": 36,
+        "sha256": "d5981da29b489b3999e2fc9bac15b3f6b83c2da56e9e589854d3bfddb4b32a2d"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 92,
+        "end": 110,
+        "sha256": "b18f77f25c20107ea17e2f76fd2e2bd44f968dbd7d9f0719b68a8c1cac749f9c"
+      },
+      "why": "Decodes HV blocks, SOC, current, OBD, DTC texts; journal line once; re-ingest replaces rows."
+    },
+    {
+      "id": "e41ede2aa535a09a",
+      "source": {
+        "path": "ths/workspace.py",
+        "start": 22,
+        "end": 24,
+        "sha256": "8dba7a131d9a883ef9c977c8c0c3b03861ac44228717a40d5c7e4f906b0b20b2"
+      },
+      "actions": [
+        "ths vehicles"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 74,
+        "end": 77,
+        "sha256": "62df8fabf3011780539a863e163d1899146870decc6fbe4b0cceb38372d7ddf3"
+      },
+      "why": "Lists the garage; empty on a new install."
+    },
+    {
+      "id": "e4cd368d230450b0",
+      "source": {
+        "path": "ths/cli.py",
+        "start": 82,
+        "end": 84,
+        "sha256": "55b49374d5ba4e576ef26cb388e4da57280f711206937b855af1abb5b28d222d"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest",
+        "ths correlate",
+        "ths voice note.json drive-<stamp>.log HH:MM:SS"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 147,
+        "end": 158,
+        "sha256": "ae2ac1125772c6fbb48784a226afa1d72a8ea447da7fc8d9c932a509ee791b70"
+      },
+      "why": "correlate/voice commands."
+    },
+    {
+      "id": "f511b8eca56f9dae",
+      "source": {
+        "path": "ths/analyze.py",
+        "start": 30,
+        "end": 50,
+        "sha256": "17ec436944229cd2c38e51e2b4658cf3987746e40e712d8485c8bc270d3167f8"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest",
+        "ths report"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 134,
+        "end": 144,
+        "sha256": "864e9e4baaa8a86bfcf06b48d0fc9a29daef79f2707f8e4fc63aa6a63c90b150"
+      },
+      "why": "Summary shows argmin counts and reference stats."
+    },
+    {
+      "id": "f530cd8e48f735bb",
+      "source": {
+        "path": "ths/cli.py",
+        "start": 87,
+        "end": 102,
+        "sha256": "7a1c2456c15261fbfb21cbaaf04eb3fa23e73eb1135139325acf9a1390347910"
+      },
+      "actions": [
+        "ths pack list",
+        "ths pack show toyota-camry-hybrid-2008"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 173,
+        "end": 177,
+        "sha256": "03685a49d724207793cfbcff64e45b6570fba44d6856da33ba29a002eb9cf2fb"
+      },
+      "why": "Pack list/show without a vehicle."
+    },
+    {
+      "id": "f6007ffb05b004d2",
+      "source": {
+        "path": "ths/logfmt.py",
+        "start": 24,
+        "end": 26,
+        "sha256": "1cd821baeb4eab5e476b1025eb348478cb28849efc8d694fb91feaebeb9233ee"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 92,
+        "end": 110,
+        "sha256": "b18f77f25c20107ea17e2f76fd2e2bd44f968dbd7d9f0719b68a8c1cac749f9c"
+      },
+      "why": "Log line parsing and DTC decoding."
+    },
+    {
+      "id": "f67da7a3fcdcf10b",
+      "source": {
+        "path": "ths/cli.py",
+        "start": 15,
+        "end": 23,
+        "sha256": "48e0bef2c25805c1c60b1790a5e4fcbf0e6aa4a3ed48845b8368297f4193e5f6"
+      },
+      "actions": [
+        "ths vehicles"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 74,
+        "end": 77,
+        "sha256": "62df8fabf3011780539a863e163d1899146870decc6fbe4b0cceb38372d7ddf3"
+      },
+      "why": "vehicles command output."
+    },
+    {
+      "id": "f88953a24c128e5b",
+      "source": {
+        "path": "ths/packs.py",
+        "start": 26,
+        "end": 32,
+        "sha256": "f2dbcd90ffdb5aa0bac613d51468fd2a19f47c5a4c03b0eec7d42f68b79faa74"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 80,
+        "end": 89,
+        "sha256": "7668f941bd7bcdeac733f3ba57eb8a4a856d19e2faa239102dbb8682dc2bf663"
+      },
+      "why": "Pack chosen from the VIN prefix."
+    },
+    {
+      "id": "fa951502bdf6084b",
+      "source": {
+        "path": "ths/workspace.py",
+        "start": 57,
+        "end": 58,
+        "sha256": "39e1d906676f5c40a5e606d80d6bc052be0045325654df6c5c4b169cd6a87180"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 92,
+        "end": 110,
+        "sha256": "b18f77f25c20107ea17e2f76fd2e2bd44f968dbd7d9f0719b68a8c1cac749f9c"
+      },
+      "why": "Only vehicle in the garage is chosen without --vin."
+    },
+    {
+      "id": "fc7116252a7c0535",
+      "source": {
+        "path": "ths/analyze.py",
+        "start": 139,
+        "end": 157,
+        "sha256": "15574b581f2c49a2f85b66261e6b340bd57fcbcd8d8722210ed2b5a5112e1cb8"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest",
+        "ths voice note.json drive-<stamp>.log HH:MM:SS --date YYYY-MM-DD"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 147,
+        "end": 158,
+        "sha256": "ae2ac1125772c6fbb48784a226afa1d72a8ea447da7fc8d9c932a509ee791b70"
+      },
+      "why": "Voice segment stored as an event and shown with references."
+    },
+    {
+      "id": "ff33d44a53f58a11",
+      "source": {
+        "path": "ths/journal.py",
+        "start": 41,
+        "end": 54,
+        "sha256": "914ed2574475585e789601101e977ade1b7b388b6a740ec8125f85be3070211b"
+      },
+      "actions": [
+        "ths import drive-<stamp>.log",
+        "ths ingest"
+      ],
+      "step": {
+        "path": "ths/journeys.py",
+        "start": 92,
+        "end": 110,
+        "sha256": "b18f77f25c20107ea17e2f76fd2e2bd44f968dbd7d9f0719b68a8c1cac749f9c"
+      },
+      "why": "Automatic ingest line, written once."
+    }
+  ],
+  "ignoredSources": [
+    {
+      "path": "ths/journeys.py",
+      "why": "CLI journeys (the tests themselves) and synthetic fixtures."
+    }
+  ]
+}

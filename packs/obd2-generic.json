@@ -1,0 +1,455 @@
+{
+ "pack": "obd2-generic",
+ "name": "Generic OBD-II (SAE J1979) mode 01 PIDs",
+ "version": 1,
+ "notes": "Signal formula: raw = big-endian unsigned of `len` bytes at `start` in the reply data (after the 2 header bytes, e.g. '41 0C'); value = (raw [as signed if `signed`] + add) * scale. `bit`: take one bit; `mask`: AND first. `references`: signals that unknown bytes are correlated with and that `ths report` summarises. `charts`: panels for `ths graph` (signal = SQL LIKE pattern).",
+ "signals": [
+  {
+   "ecu": "*",
+   "req": "0101",
+   "name": "obd.01 MIL",
+   "unit": "",
+   "start": 0,
+   "len": 1,
+   "bit": 7
+  },
+  {
+   "ecu": "*",
+   "req": "0101",
+   "name": "obd.01 Stored emission DTC count",
+   "unit": "",
+   "start": 0,
+   "len": 1,
+   "mask": 127
+  },
+  {
+   "ecu": "*",
+   "req": "0104",
+   "name": "obd.04 Calculated engine load",
+   "unit": "%",
+   "start": 0,
+   "len": 1,
+   "scale": 0.392156862745098
+  },
+  {
+   "ecu": "*",
+   "req": "0105",
+   "name": "obd.05 Engine coolant temperature",
+   "unit": "°C",
+   "start": 0,
+   "len": 1,
+   "add": -40
+  },
+  {
+   "ecu": "*",
+   "req": "0106",
+   "name": "obd.06 Short-term fuel trim B1",
+   "unit": "%",
+   "start": 0,
+   "len": 1,
+   "add": -128,
+   "scale": 0.78125
+  },
+  {
+   "ecu": "*",
+   "req": "0107",
+   "name": "obd.07 Long-term fuel trim B1",
+   "unit": "%",
+   "start": 0,
+   "len": 1,
+   "add": -128,
+   "scale": 0.78125
+  },
+  {
+   "ecu": "*",
+   "req": "010B",
+   "name": "obd.0B Intake manifold pressure",
+   "unit": "kPa",
+   "start": 0,
+   "len": 1
+  },
+  {
+   "ecu": "*",
+   "req": "010C",
+   "name": "obd.0C Engine RPM",
+   "unit": "rpm",
+   "start": 0,
+   "len": 2,
+   "scale": 0.25
+  },
+  {
+   "ecu": "*",
+   "req": "010D",
+   "name": "obd.0D Vehicle speed",
+   "unit": "km/h",
+   "start": 0,
+   "len": 1
+  },
+  {
+   "ecu": "*",
+   "req": "010E",
+   "name": "obd.0E Timing advance",
+   "unit": "°",
+   "start": 0,
+   "len": 1,
+   "add": -128,
+   "scale": 0.5
+  },
+  {
+   "ecu": "*",
+   "req": "010F",
+   "name": "obd.0F Intake air temperature",
+   "unit": "°C",
+   "start": 0,
+   "len": 1,
+   "add": -40
+  },
+  {
+   "ecu": "*",
+   "req": "0110",
+   "name": "obd.10 MAF air flow",
+   "unit": "g/s",
+   "start": 0,
+   "len": 2,
+   "scale": 0.01
+  },
+  {
+   "ecu": "*",
+   "req": "0111",
+   "name": "obd.11 Throttle position",
+   "unit": "%",
+   "start": 0,
+   "len": 1,
+   "scale": 0.392156862745098
+  },
+  {
+   "ecu": "*",
+   "req": "0115",
+   "name": "obd.15 O2 B1S2 voltage",
+   "unit": "V",
+   "start": 0,
+   "len": 1,
+   "scale": 0.005
+  },
+  {
+   "ecu": "*",
+   "req": "011F",
+   "name": "obd.1F Run time since engine start",
+   "unit": "s",
+   "start": 0,
+   "len": 2
+  },
+  {
+   "ecu": "*",
+   "req": "0121",
+   "name": "obd.21 Distance with MIL on",
+   "unit": "km",
+   "start": 0,
+   "len": 2
+  },
+  {
+   "ecu": "*",
+   "req": "0124",
+   "name": "obd.24 O2 S1 equivalence ratio (λ)",
+   "unit": "",
+   "start": 0,
+   "len": 2,
+   "scale": 3.0517578125e-05
+  },
+  {
+   "ecu": "*",
+   "req": "012E",
+   "name": "obd.2E Commanded EVAP purge",
+   "unit": "%",
+   "start": 0,
+   "len": 1,
+   "scale": 0.392156862745098
+  },
+  {
+   "ecu": "*",
+   "req": "012F",
+   "name": "obd.2F Fuel tank level",
+   "unit": "%",
+   "start": 0,
+   "len": 1,
+   "scale": 0.392156862745098
+  },
+  {
+   "ecu": "*",
+   "req": "0130",
+   "name": "obd.30 Warm-ups since codes cleared",
+   "unit": "",
+   "start": 0,
+   "len": 1
+  },
+  {
+   "ecu": "*",
+   "req": "0131",
+   "name": "obd.31 Distance since codes cleared",
+   "unit": "km",
+   "start": 0,
+   "len": 2
+  },
+  {
+   "ecu": "*",
+   "req": "0133",
+   "name": "obd.33 Barometric pressure",
+   "unit": "kPa",
+   "start": 0,
+   "len": 1
+  },
+  {
+   "ecu": "*",
+   "req": "0134",
+   "name": "obd.34 O2 S1 λ (wideband)",
+   "unit": "",
+   "start": 0,
+   "len": 2,
+   "scale": 3.0517578125e-05
+  },
+  {
+   "ecu": "*",
+   "req": "013C",
+   "name": "obd.3C Catalyst temperature B1S1",
+   "unit": "°C",
+   "start": 0,
+   "len": 2,
+   "add": -400,
+   "scale": 0.1
+  },
+  {
+   "ecu": "*",
+   "req": "013E",
+   "name": "obd.3E Catalyst temperature B1S2",
+   "unit": "°C",
+   "start": 0,
+   "len": 2,
+   "add": -400,
+   "scale": 0.1
+  },
+  {
+   "ecu": "*",
+   "req": "0142",
+   "name": "obd.42 Control module voltage",
+   "unit": "V",
+   "start": 0,
+   "len": 2,
+   "scale": 0.001
+  },
+  {
+   "ecu": "*",
+   "req": "0143",
+   "name": "obd.43 Absolute load",
+   "unit": "%",
+   "start": 0,
+   "len": 2,
+   "scale": 0.392156862745098
+  },
+  {
+   "ecu": "*",
+   "req": "0144",
+   "name": "obd.44 Commanded equivalence ratio",
+   "unit": "",
+   "start": 0,
+   "len": 2,
+   "scale": 3.0517578125e-05
+  },
+  {
+   "ecu": "*",
+   "req": "0145",
+   "name": "obd.45 Relative throttle position",
+   "unit": "%",
+   "start": 0,
+   "len": 1,
+   "scale": 0.392156862745098
+  },
+  {
+   "ecu": "*",
+   "req": "0146",
+   "name": "obd.46 Ambient air temperature",
+   "unit": "°C",
+   "start": 0,
+   "len": 1,
+   "add": -40
+  },
+  {
+   "ecu": "*",
+   "req": "0147",
+   "name": "obd.47 Absolute throttle position B",
+   "unit": "%",
+   "start": 0,
+   "len": 1,
+   "scale": 0.392156862745098
+  },
+  {
+   "ecu": "*",
+   "req": "0149",
+   "name": "obd.49 Accelerator pedal position D",
+   "unit": "%",
+   "start": 0,
+   "len": 1,
+   "scale": 0.392156862745098
+  },
+  {
+   "ecu": "*",
+   "req": "014A",
+   "name": "obd.4A Accelerator pedal position E",
+   "unit": "%",
+   "start": 0,
+   "len": 1,
+   "scale": 0.392156862745098
+  },
+  {
+   "ecu": "*",
+   "req": "014C",
+   "name": "obd.4C Commanded throttle actuator",
+   "unit": "%",
+   "start": 0,
+   "len": 1,
+   "scale": 0.392156862745098
+  },
+  {
+   "ecu": "*",
+   "req": "014D",
+   "name": "obd.4D Time run with MIL on",
+   "unit": "min",
+   "start": 0,
+   "len": 2
+  },
+  {
+   "ecu": "*",
+   "req": "014E",
+   "name": "obd.4E Time since codes cleared",
+   "unit": "min",
+   "start": 0,
+   "len": 2
+  },
+  {
+   "ecu": "*",
+   "req": "0153",
+   "name": "obd.53 EVAP absolute vapor pressure",
+   "unit": "kPa",
+   "start": 0,
+   "len": 2,
+   "scale": 0.005
+  },
+  {
+   "ecu": "*",
+   "req": "0154",
+   "name": "obd.54 EVAP vapor pressure",
+   "unit": "Pa",
+   "start": 0,
+   "len": 2,
+   "signed": true
+  },
+  {
+   "ecu": "*",
+   "req": "015B",
+   "name": "obd.5B Hybrid battery remaining life",
+   "unit": "%",
+   "start": 0,
+   "len": 1,
+   "scale": 0.392156862745098
+  }
+ ],
+ "dtc_text": {
+  "P0A80": "Replace hybrid battery pack",
+  "P0A7F": "Hybrid battery pack deterioration"
+ },
+ "references": [
+  {
+   "name": "speed_kmh",
+   "ecu": "7E0",
+   "signal": "obd.0D Vehicle speed"
+  },
+  {
+   "name": "rpm",
+   "ecu": "7E0",
+   "signal": "obd.0C Engine RPM"
+  },
+  {
+   "name": "load",
+   "ecu": "7E0",
+   "signal": "obd.04 Calculated engine load"
+  },
+  {
+   "name": "coolant",
+   "ecu": "7E0",
+   "signal": "obd.05 Engine coolant temperature"
+  },
+  {
+   "name": "iat",
+   "ecu": "7E0",
+   "signal": "obd.0F Intake air temperature"
+  },
+  {
+   "name": "12V",
+   "ecu": "7E0",
+   "signal": "obd.42 Control module voltage"
+  }
+ ],
+ "charts": [
+  {
+   "title": "Speed (mph) / engine rpm",
+   "left": [
+    {
+     "signal": "obd.0D Vehicle speed",
+     "ecu": "7E0",
+     "scale": 0.621371,
+     "label": "speed mph"
+    }
+   ],
+   "right": [
+    {
+     "signal": "obd.0C Engine RPM",
+     "ecu": "7E0",
+     "label": "engine rpm"
+    }
+   ]
+  },
+  {
+   "title": "Driver demand: accelerator / throttle / load (%)",
+   "left": [
+    {
+     "signal": "obd.49 %",
+     "ecu": "7E0"
+    },
+    {
+     "signal": "obd.11 %",
+     "ecu": "7E0"
+    },
+    {
+     "signal": "obd.04 %",
+     "ecu": "7E0"
+    },
+    {
+     "signal": "obd.45 %",
+     "ecu": "7E0"
+    }
+   ]
+  },
+  {
+   "title": "Temperatures (°C) and 12 V",
+   "left": [
+    {
+     "signal": "obd.05 %",
+     "ecu": "7E0"
+    },
+    {
+     "signal": "obd.0F %",
+     "ecu": "7E0"
+    },
+    {
+     "signal": "obd.46 %",
+     "ecu": "7E0"
+    }
+   ],
+   "right": [
+    {
+     "signal": "obd.42 %",
+     "ecu": "7E0"
+    }
+   ]
+  }
+ ]
+}
